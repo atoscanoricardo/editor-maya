@@ -4,12 +4,13 @@
       <GlyphList />
     </aside>
     <main class="editor-canvas-container">
-      <EditorCanvas :glyphs="glyphs" @select-glyph="selectGlyph" @add-glyph="addGlyph" />
+      <EditorCanvas :glyphs="glyphs" :selectedGlyphId="selectedGlyph ? selectedGlyph.id : null" @select-glyph="selectGlyph" @add-glyph="addGlyph" />
     </main>
     <aside class="control-panel-container">
       <ControlPanel
         v-if="selectedGlyph"
         :glyph="selectedGlyph"
+        :allGlyphs="glyphs"
         @update-glyph="updateGlyph"
         @delete-glyph="deleteGlyph"
       />
@@ -51,12 +52,15 @@ const updateGlyph = (updatedGlyph) => {
   if (updatedGlyph.zIndex) {
     const [item] = glyphs.value.splice(index, 1);
     if (updatedGlyph.zIndex === 'forward') {
+      // Move to front
       glyphs.value.push(item);
     } else if (updatedGlyph.zIndex === 'backward') {
+      // Move to back
       glyphs.value.unshift(item);
     }
     delete updatedGlyph.zIndex; // We don't need to store this property
   } else {
+    // Update other properties
     glyphs.value[index] = updatedGlyph;
   }
 };

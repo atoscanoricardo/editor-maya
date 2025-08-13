@@ -1,32 +1,41 @@
 <template>
   <div v-if="glyph" class="control-panel">
-    <h4>Edit Glyph</h4>
+    <h4>Editar Glifo</h4>
     <div>
-      <label>Width:</label>
+      <label>X:</label>
+      <input type="number" v-model.number="editableGlyph.x" @input="update" />
+    </div>
+    <div>
+      <label>Y:</label>
+      <input type="number" v-model.number="editableGlyph.y" @input="update" />
+    </div>
+    <div>
+      <label>Ancho:</label>
       <input type="number" v-model.number="editableGlyph.width" @input="update" />
     </div>
     <div>
-      <label>Height:</label>
+      <label>Alto:</label>
       <input type="number" v-model.number="editableGlyph.height" @input="update" />
     </div>
     <div>
-      <label>Rotation:</label>
+      <label>Rotación:</label>
       <input type="range" min="0" max="360" v-model.number="editableGlyph.rotation" @input="update" />
       <span>{{ editableGlyph.rotation }}°</span>
     </div>
     <div>
-      <button @click="bringForward">Bring Forward</button>
-      <button @click="sendBackward">Send Backward</button>
-      <button @click="deleteGlyph">Delete</button>
+      <button @click="bringForward" :disabled="isAtFront">Traer Adelante</button>
+      <button @click="sendBackward" :disabled="isAtBack">Enviar Atrás</button>
+      <button @click="deleteGlyph">Eliminar</button>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, watch } from 'vue';
+import { ref, watch, computed } from 'vue';
 
 const props = defineProps({
   glyph: Object,
+  allGlyphs: Array // Receive the full list of glyphs
 });
 
 const emit = defineEmits(['update-glyph', 'delete-glyph']);
@@ -42,20 +51,29 @@ const update = () => {
 };
 
 const bringForward = () => {
-  // This will be handled in the parent component by reordering the array
-  // For now, we just emit an event
   emit('update-glyph', { ...editableGlyph.value, zIndex: 'forward' });
 };
 
 const sendBackward = () => {
-  // This will be handled in the parent component by reordering the array
-  // For now, we just emit an event
   emit('update-glyph', { ...editableGlyph.value, zIndex: 'backward' });
 };
 
 const deleteGlyph = () => {
   emit('delete-glyph', editableGlyph.value.id);
 };
+
+// Computed properties to determine if buttons should be disabled
+const isAtFront = computed(() => {
+  if (!props.glyph || !props.allGlyphs || props.allGlyphs.length === 0) return true;
+  const index = props.allGlyphs.findIndex(g => g.id === props.glyph.id);
+  return index === props.allGlyphs.length - 1; // Is it the last element?
+});
+
+const isAtBack = computed(() => {
+  if (!props.glyph || !props.allGlyphs || props.allGlyphs.length === 0) return true;
+  const index = props.allGlyphs.findIndex(g => g.id === props.glyph.id);
+  return index === 0; // Is it the first element?
+});
 
 </script>
 
