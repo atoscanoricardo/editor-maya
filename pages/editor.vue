@@ -1,10 +1,10 @@
 <template>
   <div class="editor-layout">
     <aside class="glyph-list-container">
-      <GlyphList @add-glyph="addGlyph" />
+      <GlyphList />
     </aside>
     <main class="editor-canvas-container">
-      <EditorCanvas :glyphs="glyphs" @select-glyph="selectGlyph" />
+      <EditorCanvas :glyphs="glyphs" @select-glyph="selectGlyph" @add-glyph="addGlyph" />
     </main>
     <aside class="control-panel-container">
       <ControlPanel
@@ -18,10 +18,10 @@
 </template>
 
 <script setup>
-// import { ref } from 'vue';
-// import GlyphList from '~/components/GlyphList.vue';
-// import EditorCanvas from '~/components/EditorCanvas.vue';
-// import ControlPanel from '~/components/ControlPanel.vue';
+import { ref } from 'vue';
+import GlyphList from '~/components/GlyphList.vue';
+import EditorCanvas from '~/components/EditorCanvas.vue';
+import ControlPanel from '~/components/ControlPanel.vue';
 
 const glyphs = ref([]);
 const selectedGlyph = ref(null);
@@ -37,6 +37,7 @@ const addGlyph = (glyphData) => {
     height: 100,
     rotation: 0,
   });
+  console.log('Estructura de Glifos en el Lienzo:', glyphs.value);
 };
 
 const selectGlyph = (glyph) => {
