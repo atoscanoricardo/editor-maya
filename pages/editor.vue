@@ -19,26 +19,41 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, watch, onMounted } from 'vue';
 import GlyphList from '~/components/GlyphList.vue';
 import EditorCanvas from '~/components/EditorCanvas.vue';
 import ControlPanel from '~/components/ControlPanel.vue';
 
+const STORAGE_KEY = 'maya-editor-glyphs';
+
 const glyphs = ref([]);
 const selectedGlyph = ref(null);
-let idCounter = 0;
+
+// Function to create a mutable ID generator
+const createIdGenerator = () => {
+  let counter = 0;
+  const generator = () => counter++;
+  generator.setCounter = (newCounter) => {
+    counter = newCounter;
+  };
+  return generator;
+};
+
+const nextId = createIdGenerator(); // Initialize the generator
 
 const addGlyph = (glyphData) => {
   glyphs.value.push({
-    id: idCounter++,
-    src: glyphData.src,
+    id: nextId(),
+    src: glyphData.ruta,
     x: glyphData.x || 50,
     y: glyphData.y || 50,
     width: 100,
     height: 100,
-    rotation: 0,
+    rotation: glyphData.giro || 0, // Use giro from glyphData or default to 0
   });
-  console.log('Estructura de Glifos en el Lienzo:', glyphs.value);
+  if (process.env.NODE_ENV === 'development') {
+    console.log('Estructura de Glifos en el Lienzo:', glyphs.value);
+  }
 };
 
 const selectGlyph = (glyph) => {
@@ -71,6 +86,22 @@ const deleteGlyph = (glyphId) => {
     selectedGlyph.value = null;
   }
 };
+
+// Persistence: Load from localStorage on mount
+onMounted(() => {
+  const storedGlyphs = localStorage.getItem(STORAGE_KEY);
+  if (storedGlyphs) {
+    glyphs.value = JSON.parse(storedGlyphs);
+    // Ensure idCounter continues from the highest ID
+    const maxId = glyphs.value.reduce((max, glyph) => Math.max(max, glyph.id), -1);
+    nextId.setCounter(maxId + 1); // Call the method to set the internal counter
+  }
+});
+
+// Persistence: Save to localStorage whenever glyphs change
+watch(glyphs, (newGlyphs) => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(newGlyphs));
+}, { deep: true });
 </script>
 
 <style scoped>

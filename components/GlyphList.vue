@@ -10,7 +10,7 @@
         class="glyph-item" 
         :title="glyph.nombre"
         draggable="true"
-        @dragstart="onDragStart($event, glyph.ruta)"
+        @dragstart="onDragStart($event, glyph)"
       >
         <img 
           v-if="glyph.ruta.endsWith('.png')"
@@ -50,8 +50,8 @@ const filteredGlyphs = computed(() => {
   );
 });
 
-const onDragStart = (event, path) => {
-  event.dataTransfer.setData('text/plain', path);
+const onDragStart = (event, glyph) => {
+  event.dataTransfer.setData('application/json', JSON.stringify(glyph));
 };
 </script>
 

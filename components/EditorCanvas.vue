@@ -64,12 +64,13 @@ const selectGlyph = (glyph) => {
 
 const onDrop = (event) => {
   event.preventDefault();
-  const path = event.dataTransfer.getData('text/plain');
-  if (path) {
-    const svgRect = event.currentTarget.getBoundingClientRect(); // Use currentTarget for SVG
+  const glyphDataString = event.dataTransfer.getData('application/json');
+  if (glyphDataString) {
+    const glyphData = JSON.parse(glyphDataString);
+    const svgRect = event.currentTarget.getBoundingClientRect();
     const x = event.clientX - svgRect.left;
     const y = event.clientY - svgRect.top;
-    emit('add-glyph', { src: path, x, y });
+    emit('add-glyph', { ...glyphData, x, y });
   }
 };
 </script>
