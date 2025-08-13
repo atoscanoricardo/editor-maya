@@ -15,6 +15,7 @@ interface _GlobalComponents {
       'ControlPanel': typeof import("../components/ControlPanel.vue")['default']
     'EditorCanvas': typeof import("../components/EditorCanvas.vue")['default']
     'GlyphList': typeof import("../components/GlyphList.vue")['default']
+    'GridSettingsPanel': typeof import("../components/GridSettingsPanel.vue")['default']
     'NuxtWelcome': typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']
     'NuxtLayout': typeof import("../node_modules/nuxt/dist/app/components/nuxt-layout")['default']
     'NuxtErrorBoundary': typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']
@@ -42,6 +43,7 @@ interface _GlobalComponents {
       'LazyControlPanel': LazyComponent<typeof import("../components/ControlPanel.vue")['default']>
     'LazyEditorCanvas': LazyComponent<typeof import("../components/EditorCanvas.vue")['default']>
     'LazyGlyphList': LazyComponent<typeof import("../components/GlyphList.vue")['default']>
+    'LazyGridSettingsPanel': LazyComponent<typeof import("../components/GridSettingsPanel.vue")['default']>
     'LazyNuxtWelcome': LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']>
     'LazyNuxtLayout': LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/nuxt-layout")['default']>
     'LazyNuxtErrorBoundary': LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']>
@@ -75,6 +77,7 @@ declare module 'vue' {
 export const ControlPanel: typeof import("../components/ControlPanel.vue")['default']
 export const EditorCanvas: typeof import("../components/EditorCanvas.vue")['default']
 export const GlyphList: typeof import("../components/GlyphList.vue")['default']
+export const GridSettingsPanel: typeof import("../components/GridSettingsPanel.vue")['default']
 export const NuxtWelcome: typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']
 export const NuxtLayout: typeof import("../node_modules/nuxt/dist/app/components/nuxt-layout")['default']
 export const NuxtErrorBoundary: typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']
@@ -102,6 +105,7 @@ export const NuxtRouteAnnouncer: typeof import("../node_modules/nuxt/dist/app/co
 export const LazyControlPanel: LazyComponent<typeof import("../components/ControlPanel.vue")['default']>
 export const LazyEditorCanvas: LazyComponent<typeof import("../components/EditorCanvas.vue")['default']>
 export const LazyGlyphList: LazyComponent<typeof import("../components/GlyphList.vue")['default']>
+export const LazyGridSettingsPanel: LazyComponent<typeof import("../components/GridSettingsPanel.vue")['default']>
 export const LazyNuxtWelcome: LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/welcome.vue")['default']>
 export const LazyNuxtLayout: LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/nuxt-layout")['default']>
 export const LazyNuxtErrorBoundary: LazyComponent<typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary.vue")['default']>

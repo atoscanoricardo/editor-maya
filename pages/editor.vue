@@ -12,6 +12,7 @@
         :gridSize="gridSize"
         @select-glyph="selectGlyph" 
         @add-glyph="addGlyph" 
+        @deselect-glyph="deselectGlyph" 
       />
     </main>
     <aside class="control-panel-container">
@@ -22,7 +23,7 @@
         @update-glyph="updateGlyph"
         @delete-glyph="deleteGlyph"
       />
-      <ControlPanel
+      <GridSettingsPanel
         :showGrid="showGrid"
         :snapToGrid="snapToGrid"
         :gridSize="gridSize"
@@ -37,6 +38,7 @@ import { ref, watch, onMounted } from 'vue';
 import GlyphList from '~/components/GlyphList.vue';
 import EditorCanvas from '~/components/EditorCanvas.vue';
 import ControlPanel from '~/components/ControlPanel.vue';
+import GridSettingsPanel from '~/components/GridSettingsPanel.vue';
 
 const GLYPHS_STORAGE_KEY = 'maya-editor-glyphs';
 const GRID_STORAGE_KEY = 'maya-editor-grid-settings';
@@ -45,8 +47,8 @@ const glyphs = ref([]);
 const selectedGlyph = ref(null);
 
 // Grid settings state
-const showGrid = ref(false);
-const snapToGrid = ref(false);
+const showGrid = ref(true); // Default to true
+const snapToGrid = ref(true); // Default to true
 const gridSize = ref(50); // Default grid size
 
 // Function to create a mutable ID generator
@@ -84,6 +86,10 @@ const selectGlyph = (glyph) => {
   selectedGlyph.value = glyph;
 };
 
+const deselectGlyph = () => {
+  selectedGlyph.value = null;
+};
+
 const updateGlyph = (updatedGlyph) => {
   const index = glyphs.value.findIndex(g => g.id === updatedGlyph.id);
   if (index === -1) return;
@@ -116,6 +122,7 @@ const deleteGlyph = (glyphId) => {
 
 // Handle grid settings updates from ControlPanel
 const handleGridSettingsUpdate = (settings) => {
+  console.log('pages/editor.vue: Recibiendo actualización de rejilla:', settings);
   showGrid.value = settings.showGrid;
   snapToGrid.value = settings.snapToGrid;
   gridSize.value = settings.gridSize;

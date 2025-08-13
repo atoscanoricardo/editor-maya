@@ -46,3 +46,52 @@ Este archivo contiene una lista de posibles mejoras y funcionalidades para futur
   - Considerar convertir todos los glifos a formato SVG para consistencia y calidad vectorial.
 - **Fallback de Imagen:**
   - Mostrar una imagen genérica o un indicador si la ruta de un glifo está rota.
+
+## Logros y Funcionalidades Implementadas (Hasta la Fecha)
+
+A continuación, se detalla un resumen de las funcionalidades y mejoras que han sido implementadas y verificadas en el editor de glifos maya:
+
+### I. Funcionalidades Core del Editor
+
+-   **Lienzo SVG Interactivo:**
+    -   El editor se construye sobre un lienzo SVG, permitiendo la manipulación de elementos gráficos vectoriales.
+-   **Añadir Glifos:**
+    -   Funcionalidad de arrastrar y soltar glifos desde la lista lateral hacia el lienzo.
+    -   Los glifos se añaden dinámicamente como elementos `<image>` dentro del SVG.
+-   **Selección y Feedback Visual:**
+    -   Los glifos pueden ser seleccionados con un clic.
+    -   El glifo seleccionado se resalta visualmente con un resplandor.
+    -   Al hacer clic fuera de un glifo seleccionado (en el lienzo), la selección se desactiva.
+-   **Manipulación de Glifos en Lienzo:**
+    -   **Traslación (Mover):** Los glifos pueden ser arrastrados y movidos libremente por el lienzo.
+    -   **Rotación:** Control de rotación mediante un deslizador en el panel de control.
+    -   **Tamaño (Ancho/Alto):** Controles numéricos para ajustar el ancho y alto de los glifos.
+    -   **Profundidad (Z-Index):** Botones "Traer Adelante" y "Enviar Atrás" para cambiar el orden de apilamiento de los glifos. Los botones se deshabilitan si el glifo ya está en el extremo de la pila.
+    -   **Eliminar Glifos:** Botón para eliminar el glifo seleccionado del lienzo.
+
+### II. Gestión de Glifos y Datos
+
+-   **Lista de Glifos Dinámica:**
+    -   La lista de glifos disponibles se carga desde un archivo `glyphs.json` estático.
+    -   Soporte para mostrar tanto imágenes `.png` como `.svg` en la lista lateral.
+    -   Funcionalidad de búsqueda para filtrar glifos en la lista.
+-   **Persistencia de Datos:**
+    -   El estado del lienzo (glifos añadidos, sus posiciones, tamaños, etc.) se guarda automáticamente en el `localStorage` del navegador.
+    -   El trabajo se recupera automáticamente al recargar la página o cerrar y abrir el navegador.
+-   **Generación de IDs:**
+    -   Sistema robusto para generar IDs únicos para cada glifo, asegurando la continuidad incluso después de cargar desde la persistencia.
+
+### III. Mejoras de Usabilidad y Control
+
+-   **Sistema de Rejilla Personalizable:**
+    -   **Mostrar/Ocultar Rejilla:** Checkbox para alternar la visibilidad de la cuadrícula en el lienzo.
+    -   **Ajustar a Rejilla (Snap-to-Grid):** Checkbox para activar/desactivar el ajuste automático de los glifos a la cuadrícula al moverlos o soltarlos.
+    -   **Espaciado de Rejilla:** Campo numérico para definir el tamaño de las celdas de la cuadrícula.
+    -   **Persistencia de Configuración de Rejilla:** Los ajustes de la rejilla también se guardan y cargan desde `localStorage`.
+-   **Panel de Control Modular:**
+    -   El panel de control se ha refactorizado en dos componentes separados: uno para la edición de glifos (visible al seleccionar un glifo) y otro para la configuración de la rejilla (siempre visible).
+-   **Feedback Visual de Arrastre:**
+    -   El cursor cambia a `grab` y `grabbing` al interactuar con los glifos en el lienzo.
+-   **Posicionamiento Preciso:**
+    -   Inputs numéricos para las coordenadas X e Y en el panel de control para un ajuste preciso.
+    -   Los glifos se centran en el cursor al soltarlos en el lienzo.

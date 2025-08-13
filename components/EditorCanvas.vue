@@ -1,18 +1,18 @@
 <template>
-  <svg class="editor-canvas" @dragover.prevent @drop="onDrop">
+  <svg class="editor-canvas" @dragover.prevent @drop="onDrop" @click="deselectGlyph">
     <!-- Grid Lines -->
     <g v-if="showGrid" class="grid-lines">
       <line 
         v-for="x in gridXLines" 
         :key="'x-' + x" 
         :x1="x" :y1="0" :x2="x" :y2="canvasHeight" 
-        stroke="#eee" stroke-width="1"
+        stroke="#ccc" stroke-width="1" 
       />
       <line 
         v-for="y in gridYLines" 
         :key="'y-' + y" 
         :x1="0" :y1="y" :x2="canvasWidth" :y2="y" 
-        stroke="#eee" stroke-width="1"
+        stroke="#ccc" stroke-width="1" 
       />
     </g>
 
@@ -31,14 +31,14 @@
         :height="glyph.height"
         :transform="`rotate(${glyph.rotation} ${glyph.x + glyph.width / 2} ${glyph.y + glyph.height / 2})`"
         @mousedown="startDrag(glyph, $event)"
-        @click="selectGlyph(glyph)"
+        @click.stop="selectGlyph(glyph)" 
       />
     </g>
   </svg>
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue';
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue';
 
 const props = defineProps({
   glyphs: Array,
@@ -48,7 +48,7 @@ const props = defineProps({
   gridSize: Number
 });
 
-const emit = defineEmits(['select-glyph', 'add-glyph']);
+const emit = defineEmits(['select-glyph', 'add-glyph', 'deselect-glyph']);
 
 const draggingGlyph = ref(null);
 const offset = ref({ x: 0, y: 0 });
@@ -63,6 +63,7 @@ const updateCanvasDimensions = () => {
     const rect = svgElement.value.getBoundingClientRect();
     canvasWidth.value = rect.width;
     canvasHeight.value = rect.height;
+    // console.log('EditorCanvas: Dimensiones del lienzo actualizadas:', canvasWidth.value, 'x', canvasHeight.value);
   }
 };
 
@@ -70,26 +71,44 @@ onMounted(() => {
   svgElement.value = document.querySelector('.editor-canvas');
   updateCanvasDimensions();
   window.addEventListener('resize', updateCanvasDimensions);
+
+  // Initial log of props
+  // console.log('EditorCanvas: Props iniciales:', {
+  //   showGrid: props.showGrid,
+  //   snapToGrid: props.snapToGrid,
+  //   gridSize: props.gridSize
+  // });
 });
 
 onUnmounted(() => {
   window.removeEventListener('resize', updateCanvasDimensions);
 });
 
+// Watch props for changes and log them
+// watch(() => props.showGrid, (newVal) => console.log('EditorCanvas: showGrid cambió a', newVal));
+// watch(() => props.snapToGrid, (newVal) => console.log('EditorCanvas: snapToGrid cambió a', newVal));
+// watch(() => props.gridSize, (newVal) => console.log('EditorCanvas: gridSize cambió a', newVal));
+
 // Computed properties for grid lines
 const gridXLines = computed(() => {
   const lines = [];
-  for (let i = 0; i < canvasWidth.value; i += props.gridSize) {
-    lines.push(i);
+  if (props.showGrid && props.gridSize > 0) {
+    for (let i = 0; i < canvasWidth.value; i += props.gridSize) {
+      lines.push(i);
+    }
   }
+  // console.log('EditorCanvas: gridXLines generadas:', lines.length);
   return lines;
 });
 
 const gridYLines = computed(() => {
   const lines = [];
-  for (let i = 0; i < canvasHeight.value; i += props.gridSize) {
-    lines.push(i);
+  if (props.showGrid && props.gridSize > 0) {
+    for (let i = 0; i < canvasHeight.value; i += props.gridSize) {
+      lines.push(i);
+    }
   }
+  // console.log('EditorCanvas: gridYLines generadas:', lines.length);
   return lines;
 });
 
@@ -130,6 +149,10 @@ const stopDrag = () => {
 
 const selectGlyph = (glyph) => {
   emit("select-glyph", glyph);
+};
+
+const deselectGlyph = () => {
+  emit("deselect-glyph");
 };
 
 const onDrop = (event) => {
