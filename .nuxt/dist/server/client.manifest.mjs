@@ -1,0 +1,1 @@
+export { default } from "file:///Users/kikret/Documents/develop/maya/editor-maya/node_modules/@nuxt/vite-builder/dist/runtime/client.manifest.mjs"
