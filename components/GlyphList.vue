@@ -4,13 +4,27 @@
     <input type="text" v-model="searchTerm" placeholder="Buscar glifos..." class="search-input"/>
     <div class="glyph-grid">
       <div v-for="glyph in filteredGlyphs" :key="glyph.ruta" class="glyph-item" :title="glyph.nombre">
+        
         <img 
+          v-if="glyph.ruta.endsWith('.png')"
           :src="glyph.ruta" 
           :alt="glyph.nombre" 
           @dragstart="onDragStart($event, glyph.ruta)" 
           draggable="true" 
           width="50" 
         />
+
+        <object 
+          v-else-if="glyph.ruta.endsWith('.svg')"
+          :data="glyph.ruta" 
+          type="image/svg+xml" 
+          width="50" 
+          height="50"
+          class="draggable-svg-container"
+          @mousedown="onDragStart($event, glyph.ruta)" 
+          draggable="true"
+        ></object>
+
         <span>{{ glyph.nombre }}</span>
       </div>
     </div>
@@ -18,33 +32,13 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
+import { ref, computed } from 'vue';
+// Direct import of the JSON data. This is processed at build time.
+import glyphsData from '~/data/glyphs.json';
 
 const emit = defineEmits(['add-glyph']);
-const allGlyphs = ref([]);
+const allGlyphs = ref(glyphsData || []);
 const searchTerm = ref('');
-
-onMounted(async () => {
-  console.log("GlyphList: Montando componente. Intentando cargar /glyphs.json...");
-  try {
-    const { data, error } = await useFetch('/glyphs.json');
-    console.log("GlyphList: La petición Fetch ha finalizado.");
-
-    if (error.value) {
-      console.error("GlyphList: Error al cargar glyphs.json:", error.value);
-      return;
-    }
-    
-    if (data.value) {
-      console.log("GlyphList: Datos recibidos de glyphs.json:", data.value);
-      allGlyphs.value = data.value;
-    } else {
-      console.warn("GlyphList: No se recibieron datos de glyphs.json, pero no hubo un error explícito.");
-    }
-  } catch (e) {
-    console.error("GlyphList: Ocurrió una excepción en el bloque try/catch:", e);
-  }
-});
 
 const filteredGlyphs = computed(() => {
   if (!searchTerm.value) {
@@ -85,10 +79,12 @@ const onDragStart = (event, path) => {
   flex-direction: column;
   align-items: center;
   text-align: center;
-}
-.glyph-item img {
   cursor: grab;
+}
+.glyph-item img,
+.glyph-item object {
   margin-bottom: 5px;
+  pointer-events: none; /* Prevent the image/object from capturing mouse events */
 }
 .glyph-item span {
   font-size: 12px;
